@@ -1,0 +1,101 @@
+QMainWindow {
+    background-color: #050505;
+    color: #E4E4E7;
+}
+
+QLabel {
+    color: #E4E4E7;
+    font-size: 16px;
+    background: transparent;
+}
+
+/* ---------- Header ---------- */
+QLabel#pageTitle {
+    font-family: "Jacquard 12";
+    font-size: 48px;
+    font-weight: normal;
+    color: #39FF14;
+}
+
+QLabel#headerBadge {
+    background-color: #39FF14;
+    color: #050505;
+    font-size: 16px;
+    padding: 2px 16px;
+}
+
+/* ---------- Total stat card ---------- */
+QFrame#statCard {
+    background-color: #050505;
+    border: 1px solid #E4E4E7;
+    border-radius: 0px;
+}
+
+QLabel#statTitle {
+    color: #E4E4E7;
+    font-size: 16px;
+}
+
+QLabel#statValue {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* ---------- Player ---------- */
+QFrame#playerSection {
+    background-color: #050505;
+    border: 1px solid #39FF14;
+}
+
+QLabel#playerName {
+    font-size: 16px;
+}
+
+/* ---------- Character ---------- */
+QFrame#characterCard {
+    background-color: #050505;
+    border: 1px solid #E4E4E7;
+}
+
+QLabel#characterTitle {
+    font-size: 16px;
+}
+
+/* ---------- Counter ---------- */
+QFrame#counterCard {
+    background-color: #050505;
+    border: 1px solid #E4E4E7;
+}
+
+QLabel#counterTitle {
+    font-size: 16px;
+}
+
+QLabel#counterValue {
+    font-size: 40px;
+}
+
+QPushButton#btnMinus,
+QPushButton#btnPlus {
+    border: none;
+    border-radius: 0px;
+    padding: 3px 0px;
+    font-size: 16px;
+    color: #050505;
+}
+
+QPushButton#btnMinus {
+    background-color: #E4E4E7;
+}
+
+QPushButton#btnPlus {
+    background-color: #39FF14;
+}
+
+QPushButton#btnMinus:hover {
+    border: 1px solid #39FF14;
+}
+
+QPushButton#btnPlus:hover {
+    border: 1px solid #E4E4E7;
+}
