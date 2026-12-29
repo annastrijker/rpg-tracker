@@ -37,7 +37,9 @@ onMounted(loadCampaigns)
   </form>
   <ul>
     <li v-for="campaign in campaigns" :key="campaign.id">
-      {{ campaign.name }} - {{ campaign.startDate }}
+      <RouterLink :to="{ name: 'campaign', params: { id: campaign.id } }">{{
+        campaign.name
+      }}</RouterLink>
     </li>
   </ul>
 </template>
