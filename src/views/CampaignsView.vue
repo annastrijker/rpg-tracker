@@ -1,16 +1,24 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { db } from '@/db'
+import { ref, onMounted } from 'vue'
+import { db, type Campaign } from '@/db'
 
 const name = ref('')
 const startDate = ref('')
+const campaigns = ref<Campaign[]>([])
 
 const addCampaign = async () => {
   await db.campaigns.add({
     name: name.value,
     startDate: startDate.value,
   })
+  await loadCampaigns()
 }
+
+const loadCampaigns = async () => {
+  campaigns.value = await db.campaigns.toArray()
+}
+
+onMounted(loadCampaigns)
 </script>
 
 <template>
@@ -27,4 +35,9 @@ const addCampaign = async () => {
     </label>
     <button>+ Add</button>
   </form>
+  <ul>
+    <li v-for="campaign in campaigns" :key="campaign.id">
+      {{ campaign.name }} - {{ campaign.startDate }}
+    </li>
+  </ul>
 </template>
