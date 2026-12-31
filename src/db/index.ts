@@ -6,8 +6,27 @@ export interface Campaign {
   startDate: string
 }
 
-export const db = new Dexie('rpg-tracker') as Dexie & {
-  campaigns: EntityTable<Campaign, 'id'>
+export interface Player {
+  id: number
+  name: string
 }
 
-db.version(1).stores({ campaigns: '++id,name' })
+export interface Character {
+  id: number
+  playerId: number
+  campaignId: number
+  name: string
+  isDead: boolean
+}
+
+export const db = new Dexie('rpg-tracker') as Dexie & {
+  campaigns: EntityTable<Campaign, 'id'>
+  players: EntityTable<Player, 'id'>
+  characters: EntityTable<Character, 'id'>
+}
+
+db.version(1).stores({ campaigns: '++id, name' })
+db.version(2).stores({
+  players: '++id, name',
+  characters: '++id, playerId, campaignId, name',
+})

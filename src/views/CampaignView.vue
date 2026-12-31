@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { db, type Campaign } from '@/db'
+import { db, type Campaign, type Character } from '@/db'
 import { useRoute, useRouter } from 'vue-router'
+
+//----------------------- CAMPAIGN RELATED -----------------------
 
 const route = useRoute()
 const id = Number(route.params.id)
@@ -42,6 +44,29 @@ const updateCampaign = async () => {
 }
 
 onMounted(loadCampaign)
+
+//----------------------- PLAYER RELATED -----------------------
+
+const playerName = ref('')
+const characterName = ref('')
+
+const addPlayer = async () => {
+  const playerId = await db.players.add({ name: playerName.value })
+  await db.characters.add({ name: characterName.value, playerId, campaignId: id, isDead: false })
+
+  playerName.value = ''
+  characterName.value = ''
+
+  await loadCharacters()
+}
+
+const characters = ref<Character[]>([])
+
+const loadCharacters = async () => {
+  characters.value = await db.characters.where('campaignId').equals(id).toArray()
+}
+
+onMounted(loadCharacters)
 </script>
 
 <template>
@@ -66,6 +91,24 @@ onMounted(loadCampaign)
 
       <button @click="startEditing">Edit</button>
       <button @click="deleteCampaign">Delete</button>
+
+      <form @submit.prevent="addPlayer">
+        <label
+          >Player
+          <input required v-model="playerName" />
+        </label>
+
+        <label
+          >Character
+          <input required v-model="characterName" />
+        </label>
+
+        <button>+ Add player</button>
+      </form>
+
+      <ul>
+        <li v-for="character in characters" :key="character.id">{{ character.name }}</li>
+      </ul>
 
       <RouterLink to="/">Return</RouterLink>
     </div>
