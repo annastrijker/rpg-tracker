@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { db, type Campaign, type Character } from '@/db'
+import { db, type Campaign } from '@/db'
 import { useRoute, useRouter } from 'vue-router'
-
-//----------------------- CAMPAIGN RELATED -----------------------
+import PlayerList from '@/components/PlayerList.vue'
 
 const route = useRoute()
 const id = Number(route.params.id)
@@ -18,9 +17,12 @@ const loadCampaign = async () => {
   campaign.value = await db.campaigns.get(id)
 }
 
+onMounted(loadCampaign)
+
 const deleteCampaign = async () => {
   if (!confirm('Delete this campaign? This action cannot be undone.')) return
 
+  await db.characters.where('campaignId').equals(id).delete()
   await db.campaigns.delete(id)
   router.push('/')
 }
@@ -42,34 +44,10 @@ const updateCampaign = async () => {
   await loadCampaign()
   isEditing.value = false
 }
-
-onMounted(loadCampaign)
-
-//----------------------- PLAYER RELATED -----------------------
-
-const playerName = ref('')
-const characterName = ref('')
-
-const addPlayer = async () => {
-  const playerId = await db.players.add({ name: playerName.value })
-  await db.characters.add({ name: characterName.value, playerId, campaignId: id, isDead: false })
-
-  playerName.value = ''
-  characterName.value = ''
-
-  await loadCharacters()
-}
-
-const characters = ref<Character[]>([])
-
-const loadCharacters = async () => {
-  characters.value = await db.characters.where('campaignId').equals(id).toArray()
-}
-
-onMounted(loadCharacters)
 </script>
 
 <template>
+  <!-- Campaign form -->
   <div v-if="campaign">
     <form v-if="isEditing" @submit.prevent="updateCampaign">
       <label
@@ -84,31 +62,15 @@ onMounted(loadCharacters)
 
       <button>Save</button>
       <button type="button" @click="isEditing = false">Cancel</button>
+      <button @click="deleteCampaign">Delete</button>
     </form>
     <div v-else>
       <h1>{{ campaign.name }}</h1>
       <p>{{ campaign.startDate }}</p>
 
       <button @click="startEditing">Edit</button>
-      <button @click="deleteCampaign">Delete</button>
 
-      <form @submit.prevent="addPlayer">
-        <label
-          >Player
-          <input required v-model="playerName" />
-        </label>
-
-        <label
-          >Character
-          <input required v-model="characterName" />
-        </label>
-
-        <button>+ Add player</button>
-      </form>
-
-      <ul>
-        <li v-for="character in characters" :key="character.id">{{ character.name }}</li>
-      </ul>
+      <PlayerList :campaign-id="id" />
 
       <RouterLink to="/">Return</RouterLink>
     </div>
